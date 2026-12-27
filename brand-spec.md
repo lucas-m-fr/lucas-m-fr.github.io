@@ -1,4 +1,4 @@
-# Brand spec — Lucas M
+# Brand spec — Pramish M
 
 Extracted from CV PDF + user tone choices (Human/approachable + Tech/utility).
 
