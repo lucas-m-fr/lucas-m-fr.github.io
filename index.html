@@ -8,6 +8,8 @@
 <meta name="keywords" content="Pramish M, Data Analyst, BI Analyst, AI Automation, CRM Analytics, Power BI, Python, SQL, n8n, RAG, France, Internship" />
 <meta name="author" content="Pramish M" />
 <link rel="canonical" href="https://lucas-m-fr.github.io/" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='white' text-anchor='middle'%3EPM%3C/text%3E%3C/svg%3E" />
+<meta name="theme-color" content="#0f766e" />
 
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Pramish M — Data Analyst & AI Automation Specialist" />
@@ -80,7 +82,6 @@
   "address": { "@type": "PostalAddress", "addressLocality": "Paris", "addressCountry": "FR" }
 }
 </script>
-<script src="three.min.js"></script>
 <style>
 :root {
   --bg:      #fff;
@@ -663,6 +664,23 @@ footer {
   .typewriter-scroll.typewriter::after { display: none; }
 }
 
+
+/* ── Availability badge ── */
+.avail-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border: 1px solid var(--border); border-radius: 999px; font-size: 13px; font-weight: 600; margin-bottom: 14px; background: var(--surface); }
+.avail-dot { width: 9px; height: 9px; border-radius: 50%; background: #16a34a; box-shadow: 0 0 0 0 rgba(22,163,74,.5); animation: avail-pulse 2s infinite; flex: none; }
+@keyframes avail-pulse { 70% { box-shadow: 0 0 0 7px rgba(22,163,74,0); } 100% { box-shadow: 0 0 0 0 rgba(22,163,74,0); } }
+/* ── Project flow visuals ── */
+.project-visual { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 12px 0 4px; }
+.project-visual .step { font-family: var(--font-mono); font-size: 11px; font-weight: 700; padding: 5px 9px; border-radius: 8px; background: oklch(55% 0.13 165 / .12); color: var(--accent); border: 1px solid oklch(55% 0.13 165 / .35); }
+.project-visual .arrow { color: var(--muted); font-size: 12px; }
+.project-visual .result { background: var(--accent); color: #fff; border-color: var(--accent); }
+/* ── First 30 days ── */
+.first30-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.first30-card { border: 1px solid var(--border); border-radius: 16px; padding: 20px; background: var(--surface); }
+.first30-card h3 { margin: 0 0 8px; font-size: 17px; }
+.first30-card p { margin: 0; color: var(--muted); line-height: 1.55; font-size: 14px; }
+@media (max-width: 768px) { .first30-grid { grid-template-columns: 1fr; } }
+
 /* ── Language toggle ── */
 .lang-btn .flag { font-size: 16px; line-height: 1; }
 .lang-btn .label { font-size: 11px; font-weight: 700; letter-spacing: 0.03em; }
@@ -706,8 +724,9 @@ footer {
 <section class="hero" id="about">
   <div id="three-bg" aria-hidden="true"></div>
   <div class="hero-photo-wrap hero-entrance d1">
-    <img src="mpfxmkfc-2112.jpg" alt="Pramish M" class="hero-photo" />
+    <img src="pramish-m.webp" alt="Pramish M" class="hero-photo" width="800" height="800" fetchpriority="high" />
   </div>
+  <div class="avail-badge hero-entrance d2"><span class="avail-dot" aria-hidden="true"></span><span data-i18n="hero.badge">Available immediately · Convention de stage ready · Anywhere in France</span></div>
   <div class="hero-tag hero-entrance d2" id="heroTag" data-i18n="hero.tag">Data Analyst &amp; AI Automation Specialist</div>
   <h1 class="hero-entrance d3">Pramish M</h1>
   <p class="summary hero-entrance d4" id="heroSummary" data-i18n="hero.summary">Final-year Applied MSc Data Analytics student at DSTI School of Engineering. I build Power BI reporting, Python/SQL data pipelines and AI automation agents — 270+ hours of manual work eliminated per year at Valeo. Seeking an end-of-studies internship anywhere in France, available immediately.</p>
@@ -756,6 +775,17 @@ footer {
   <div class="skills-grid" id="skillsGrid"></div>
 </section>
 
+
+<section id="first30">
+  <div class="section-label" data-i18n="section.first30">For your team</div>
+  <h2 class="section-title typewriter-scroll" data-i18n="section.first30-title">My first 30 days</h2>
+  <div class="first30-grid">
+    <div class="first30-card reveal"><h3 data-i18n="first30.1.title">Automate the reporting</h3><p data-i18n="first30.1.desc">Find the recurring Excel/manual reports, rebuild them as scheduled Power BI dashboards with Python/SQL pipelines behind them.</p></div>
+    <div class="first30-card reveal"><h3 data-i18n="first30.2.title">Clean the CRM data</h3><p data-i18n="first30.2.desc">Dedupe, enrich and segment CRM data so campaigns and sales reporting run on numbers the team can trust.</p></div>
+    <div class="first30-card reveal"><h3 data-i18n="first30.3.title">Ship one AI agent</h3><p data-i18n="first30.3.desc">Pick one repetitive workflow and automate it with n8n, APIs and an LLM agent — measured in hours saved per week.</p></div>
+  </div>
+</section>
+
 <section id="contact">
   <div class="section-label" data-i18n="section.contact">Connect</div>
   <h2 class="section-title typewriter-scroll" data-i18n="section.contact-title">Contact</h2>
@@ -802,6 +832,7 @@ var I18N_DATA = {
     'nav.projects': 'Projects',
     'nav.skills': 'Skills',
     'nav.contact': 'Contact',
+    'hero.badge': 'Available immediately · Convention de stage ready · Anywhere in France',
     'hero.tag': 'Data Analyst & AI Automation Specialist',
         'hero.summary': 'Final-year Applied MSc Data Analytics student at DSTI School of Engineering. I build Power BI reporting, Python/SQL data pipelines and AI automation agents — 270+ hours of manual work eliminated per year at Valeo. Seeking an end-of-studies internship anywhere in France, available immediately.',
     'stat1': 'hours saved / year at Valeo',
@@ -818,6 +849,14 @@ var I18N_DATA = {
     'section.projects-title': 'Projects',
     'section.skills': 'Expertise',
     'section.skills-title': 'Skills',
+    'section.first30': 'For your team',
+    'section.first30-title': 'My first 30 days',
+    'first30.1.title': 'Automate the reporting',
+    'first30.1.desc': 'Find the recurring Excel/manual reports, rebuild them as scheduled Power BI dashboards with Python/SQL pipelines behind them.',
+    'first30.2.title': 'Clean the CRM data',
+    'first30.2.desc': 'Dedupe, enrich and segment CRM data so campaigns and sales reporting run on numbers the team can trust.',
+    'first30.3.title': 'Ship one AI agent',
+    'first30.3.desc': 'Pick one repetitive workflow and automate it with n8n, APIs and an LLM agent — measured in hours saved per week.',
     'section.contact': 'Connect',
     'section.contact-title': 'Contact',
     'contact.heading': "Let's work together",
@@ -838,6 +877,7 @@ var I18N_DATA = {
     'nav.projects': 'Projets',
     'nav.skills': 'Compétences',
     'nav.contact': 'Contact',
+    'hero.badge': 'Disponible immédiatement · Convention de stage prête · Partout en France',
     'hero.tag': 'Data Analyst & Spécialiste Automatisation IA',
     'hero.summary': 'Étudiant en dernière année du MSc Applied Data Analytics à DSTI School of Engineering. Je construis du reporting Power BI, des pipelines Python/SQL et des agents d’automatisation IA — plus de 270 heures de travail manuel éliminées par an chez Valeo. À la recherche d’un stage de fin d’études partout en France, disponible immédiatement.',
     'stat1': 'heures économisées / an chez Valeo',
@@ -854,6 +894,14 @@ var I18N_DATA = {
     'section.projects-title': 'Projets',
     'section.skills': 'Compétences',
     'section.skills-title': 'Compétences',
+    'section.first30': 'Pour votre équipe',
+    'section.first30-title': 'Mes 30 premiers jours',
+    'first30.1.title': 'Automatiser le reporting',
+    'first30.1.desc': 'Identifier les rapports Excel/manuels récurrents et les reconstruire en dashboards Power BI planifiés, avec des pipelines Python/SQL derrière.',
+    'first30.2.title': 'Nettoyer les données CRM',
+    'first30.2.desc': 'Dédoublonner, enrichir et segmenter les données CRM pour que campagnes et reporting commercial reposent sur des chiffres fiables.',
+    'first30.3.title': 'Livrer un agent IA',
+    'first30.3.desc': 'Choisir un workflow répétitif et l’automatiser avec n8n, des APIs et un agent LLM — mesuré en heures économisées par semaine.',
     'section.contact': 'Contact',
     'section.contact-title': 'Contact',
     'contact.heading': 'Travaillons ensemble',
@@ -978,18 +1026,21 @@ var I18N_PROJECTS = {
       title: 'Valeo — Financial Reporting Automation',
       tags: ['Automation', 'Google Apps Script', 'Gemini RAG'],
       desc: 'Script pipeline processing 50+ financial reports in real time, eliminating 270+ hours of manual work per year, plus a Gemini RAG agent for team troubleshooting.',
+      steps: ['50+ reports', 'Script pipeline', 'Real-time output', '270+ h/year saved'],
       url: '#work'
     },
     {
       title: 'MM Digital Press — AI Graphic Design Agent',
       tags: ['n8n', 'MCP', 'APIs', 'Power BI'],
       desc: 'AI graphic design agent built with MCP bridges, APIs and n8n (5+ hours saved per week), plus automated SLA/cost tracking with Power BI visualization (7+ hours less manual entry per week).',
+      steps: ['Brief', 'MCP + n8n agent', 'Design output', '5+ h/week saved'],
       url: '#work'
     },
     {
       title: 'Data Warehousing & ETL Power BI Dashboard',
       tags: ['SSIS', 'SQL Server', 'Power BI', 'Star Schema'],
       desc: 'End-to-end ETL pipeline analyzing 1M+ calls (857M minutes) across 3 years. Three-layer model (STA &rarr; ODS &rarr; DWH) with Star Schema. Revealed SLA of 88% and Abandon Rate of 0.34%.',
+      steps: ['1M+ calls', 'SSIS ETL', 'Star schema DWH', 'Power BI'],
       url: 'https://github.com/lucas-m-fr/Data-Warehousing'
     },
     {
@@ -1016,18 +1067,21 @@ var I18N_PROJECTS = {
       title: 'Valeo — Automatisation du reporting financier',
       tags: ['Automatisation', 'Google Apps Script', 'Gemini RAG'],
       desc: 'Pipeline de scripts traitant plus de 50 rapports financiers en temps réel, éliminant plus de 270 heures de travail manuel par an, plus un agent RAG Gemini pour le support de l’équipe.',
+      steps: ['50+ rapports', 'Pipeline scripts', 'Temps réel', '270+ h/an économisées'],
       url: '#work'
     },
     {
       title: 'MM Digital Press — Agent IA de design graphique',
       tags: ['n8n', 'MCP', 'APIs', 'Power BI'],
       desc: 'Agent IA de design graphique construit avec des bridges MCP, des APIs et n8n (plus de 5 heures économisées par semaine), plus un suivi automatisé des SLA et des coûts avec visualisation Power BI (plus de 7 heures de saisie manuelle en moins par semaine).',
+      steps: ['Brief', 'Agent MCP + n8n', 'Design généré', '5+ h/sem. économisées'],
       url: '#work'
     },
     {
       title: 'Entreposage de données et ETL — Tableau de bord Power BI',
       tags: ['SSIS', 'SQL Server', 'Power BI', 'Schéma en étoile'],
       desc: 'Pipeline ETL de bout en bout analysant 1M+ appels (857M minutes) sur 3 ans. Modèle à trois couches (STA &rarr; ODS &rarr; DWH) avec schéma en étoile. SLA de 88% et taux d’abandon de 0,34%.',
+      steps: ['1M+ appels', 'ETL SSIS', 'DWH schéma étoile', 'Power BI'],
       url: 'https://github.com/lucas-m-fr/Data-Warehousing'
     },
     {
@@ -1075,7 +1129,7 @@ var I18N_SKILLS = {
 (function(){
   'use strict';
 
-  var currentLang = localStorage.getItem('portfolio-lang') || 'en';
+  var currentLang = localStorage.getItem('portfolio-lang') || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
 
   // ── Section renderers ──
   function renderEducation(lang) {
@@ -1101,7 +1155,8 @@ var I18N_SKILLS = {
     if (!grid) return;
     var data = I18N_PROJECTS[lang] || I18N_PROJECTS.en;
     grid.innerHTML = data.map(function(p, i) {
-      return '<a class="project-card" href="' + p.url + '" target="_blank" style="--reveal-i:' + (i + 1) + '"><h3>' + p.title + '</h3><div class="tags">' + p.tags.map(function(t) { return '<span>' + t + '</span>'; }).join('') + '</div><p>' + p.desc + '</p></a>';
+      var visual = p.steps ? '<div class="project-visual" aria-hidden="true">' + p.steps.map(function(st, j) { return (j ? '<span class="arrow">&rarr;</span>' : '') + '<span class="step' + (j === p.steps.length - 1 ? ' result' : '') + '">' + st + '</span>'; }).join('') + '</div>' : '';
+      return '<a class="project-card" href="' + p.url + '" target="_blank" style="--reveal-i:' + (i + 1) + '"><h3>' + p.title + '</h3><div class="tags">' + p.tags.map(function(t) { return '<span>' + t + '</span>'; }).join('') + '</div>' + visual + '<p>' + p.desc + '</p></a>';
     }).join('');
   }
 
@@ -1522,6 +1577,7 @@ class System {
 
 // ── Three.js particle init with error handling + fallback ──
 var bgEl=document.getElementById('three-bg'),_3err=null;
+function initThreeBg() {
 if(bgEl) try {
   if(!window.THREE) throw new Error('THREE not loaded — CDN may be blocked');
   var glCheck=document.createElement('canvas');
@@ -1583,6 +1639,20 @@ if(bgEl) try {
     })();
   })();
 }
+}
+// Load the 603 KB particle engine only on desktop, after idle, respecting reduced motion.
+(function() {
+  if (!bgEl || window.innerWidth < 769) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var start = function() {
+    var sc = document.createElement('script');
+    sc.src = 'three.min.js';
+    sc.onload = initThreeBg;
+    document.head.appendChild(sc);
+  };
+  if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 2500 });
+  else window.addEventListener('load', function() { setTimeout(start, 600); });
+})();
 </script>
 
 </body>
